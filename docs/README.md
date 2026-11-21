@@ -12,6 +12,7 @@ This folder imagines the Forgeron SDK starting from concrete cases. Each example
 - [`self-host.md`](self-host.md) — installing the platform on your own Cloudflare account with `forgeron platform install`.
 - [`design-system.md`](design-system.md) — the guidelines: colors, typography, logo, components. The files (tokens, fonts, logos) are in `../assets/`.
 - [`design-taste.md`](design-taste.md) — what the owner likes and doesn't in the lab design language, as before → after pairs.
+- [`prototypes/README.md`](prototypes/README.md) — the clickable HTML mocks of the apps, their sources and build, and the charter they were drawn by ([`prototypes/src/BRIEF.md`](prototypes/src/BRIEF.md)).
 - [`icons.md`](icons.md) — drawing a pixel icon for `@forgeron/icons`: the protocol, the review checklist, the grid decision, the sources.
 
 | File                                                   | Starting constraint                                         | What the example brings out                                                                                                                                                                     |
