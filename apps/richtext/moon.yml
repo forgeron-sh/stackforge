@@ -1,6 +1,7 @@
 # `apps/richtext` and `packages/richtext` share a folder name: this project takes its own id.
 id: "richtext-site"
 language: typescript
+tags: ["layer-docs"]
 
 tasks:
   dev:

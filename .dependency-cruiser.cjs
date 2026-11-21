@@ -379,6 +379,37 @@ module.exports = {
       from: { path: "^apps/gateway/src/identity/" },
       to: { path: "^apps/gateway/src/dispatch/" },
     },
+    {
+      // Layers (docs/reframing.md §4.2): contracts sit under everything we write and depend on
+      // nothing of ours.
+      name: "contracts-is-a-leaf",
+      severity: "error",
+      from: { path: "^packages/contracts/" },
+      to: { path: "^(apps|templates)/|^packages/(?!contracts/)" },
+    },
+    {
+      // A provider satisfies the contracts: it imports `contracts` and nothing else of ours (not
+      // even another provider).
+      name: "provider-imports-contracts-only",
+      severity: "error",
+      from: { path: "^packages/(provider-[^/]+)/" },
+      to: { path: "^(apps|templates)/|^packages/", pathNot: "^packages/(contracts|$1)/" },
+    },
+    {
+      // A tool asks for contracts, never for a provider: it runs on whichever one the platform gives.
+      name: "tools-and-sdk-import-no-provider",
+      severity: "error",
+      from: { path: "^(templates/|packages/sdk/)" },
+      to: { path: "^packages/provider-" },
+    },
+    {
+      // The engine's services are consumers of the contracts, so that the whole product can run on
+      // Anvil: none of them reaches the gateway.
+      name: "engine-services-do-not-import-the-gateway",
+      severity: "error",
+      from: { path: "^packages/(kernel|bridges|ai-gateway|metering)/" },
+      to: { path: "^apps/gateway/" },
+    },
   ],
   options: {
     doNotFollow: { path: "(^|/)(node_modules|dist)/" },

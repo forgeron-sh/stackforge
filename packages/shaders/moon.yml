@@ -1,4 +1,5 @@
 language: typescript
+tags: ["layer-design"]
 
 tasks:
   # CPU and GLSL of every pass and built-in preset in headless Chrome (chrome-headless-shell of

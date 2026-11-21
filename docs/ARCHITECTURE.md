@@ -273,6 +273,13 @@ Checked by `bun run deps` (dependency-cruiser, `.dependency-cruiser.cjs`) in CI.
 - inside `identity/`, `authn/` imports neither `sign-in/` nor `cli-login/` (`identity-authn-is-a-leaf`) and those two do not import each other (`identity-sign-in-and-cli-login-are-apart`).
 - `@forgeron/platform-contract` imports no package of the repository but `manifest` and `permissions` (`platform-contract-imports-schemas-only`); its only npm dependency is `zod`, which knip enforces (an import that `package.json` does not list fails).
 
+Layers (`docs/reframing.md` §4.2): every `moon.yml` carries one `layer-<name>` tag (`contracts`, `platform`, `framework`, `engine`, `design`, `suite`, `docs`); folders do not move. The packages of the target are not all written yet, the rules below apply to them as they appear:
+
+- `@forgeron/contracts` imports nothing else of the repository (`contracts-is-a-leaf`);
+- a provider (`packages/provider-*`) imports `contracts` and nothing else of the repository (`provider-imports-contracts-only`);
+- a template and `@forgeron/sdk` import no provider (`tools-and-sdk-import-no-provider`);
+- `kernel`, `bridges`, `ai-gateway` and `metering` never import the gateway (`engine-services-do-not-import-the-gateway`).
+
 ## Tooling
 
 Taken from siages and the Odoo SDK (D-001), so that all our repositories look alike.

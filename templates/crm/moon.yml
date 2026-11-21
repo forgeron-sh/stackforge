@@ -1,4 +1,5 @@
 language: typescript
+tags: ["layer-suite"]
 
 tasks:
   # `ctx.db` is typed by a file the build writes: build first.
