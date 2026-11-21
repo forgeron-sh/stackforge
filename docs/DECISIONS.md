@@ -2192,7 +2192,7 @@ Rules of the log:
 - **Decision**, eight points taken by the owner the same day:
   1. **Positioning**: Forgeron is a platform for internal tools. The word ERP is not used, inside or on the site; accounting is a non-goal. The unit is the tool.
   2. **`apps/console` is deleted.** The gateway serves a placeholder until `apps/shell` exists; the admin MCP and the CLI cover every admin action meanwhile.
-  3. **First-party tools live in this repository under `tools/`** (`templates/` is renamed), with the layout asked of customers.
+  3. **First-party tools live in this repository** (amended by D-166: they stay in `templates/`, not `tools/`).
   4. **One runtime of our own, `anvil`, with two profiles**: `anvil dev` on a laptop, `anvil serve` on a customer's server. Same code paths, different configuration.
   5. **Anvil supervises `workerd`, one process per tool, started on demand and stopped when idle; Anvil's Rust services hold the data.** ([`next/runtime.md`](next/runtime.md))
   6. **Licences**: D-085 stands; Anvil is AGPL-3.0 with the platform; the site says both licences.
@@ -2202,3 +2202,11 @@ Rules of the log:
 - **Why**: the landing sells a result (pick a tool, shape it, ship it) that the SDK-first documents and the Cloudflare-only engine do not carry. A company's needs become internal tools, written or adjusted by agents; keeping them in one repository is what lets them agree. "ERP" promises a ledger we do not build and contradicts the landing's own opening. Contracts are what let the same tool run on Cloudflare and on a customer's machine. For point 5, three studies run the same day ([`spikes/runtime-workerd.md`](spikes/runtime-workerd.md), [`spikes/runtime-deno-bun.md`](spikes/runtime-deno-bun.md), [`spikes/runtime-landscape.md`](spikes/runtime-landscape.md)): `workerd` is the runtime Cloudflare runs, starts in 14 ms, and a process per tool is the only arrangement in which a looping tool was stopped without the others.
 - **Rejected**: calling the product an ERP or a suite; a second, lighter runtime for development (two code paths, one untested); a shared `workerd` process (one infinite loop froze every tool and the process ignored `SIGTERM`); Deno (its team joined Cloudflare on 9 October 2026 and ends the runtime's development after a year); Bun as the base (no isolation, no memory cap, and every difference from Workers ours to find) — kept as the fallback; embedding V8 ourselves; installing catalog tools only as packages (bounds what a team may change).
 - **Not done**: none of it is built. The roadmap and its issues are in `reframing.md` §6. Measurements were taken on one macOS laptop, not on Linux nor under load. Of the six wave-1 resources only the database reaches a deployed tool today; the contracts' open questions are to be settled before their issues start (C-01). The landing's opening is to be rebuilt around disparate tools instead of the fall of an ERP (R-07).
+
+## D-166 — First-party tools stay in `templates/`; `tools/` is the layout of a customer's workspace repository
+
+- **Date**: 21/11/2026 · **Status**: Active · Amends D-165 point 3 and D3 of [`reframing.md`](reframing.md); R-05 is dropped
+- **Decision**: the tools we ship stay under `templates/` in this repository; `templates/` is not renamed and `dashboard` is not dropped. `tools/<name>/` remains the layout `forgeron init` creates in a customer's workspace repository (D-165 point 8). The two names no longer have to match.
+- **Why**: the owner chose to keep the name `templates/`. It already carries the meaning of a starting point that a customer takes and adjusts (D-165 point 7), and no rename is needed for the suite to be the first user of the framework.
+- **Consequences**: the layer tags of R-06 and the dependency rules treat `templates/*` as the suite layer; `knip`, CI and the scaffold keep their `templates/` paths. The documents in `docs/next/` that said "our own repository follows the same layout under `tools/`" are corrected.
+- **Not done**: the wording "template" and "tool" are still used for the same thing in places; to settle when the catalog is built.
