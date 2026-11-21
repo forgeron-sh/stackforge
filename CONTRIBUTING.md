@@ -73,6 +73,22 @@ The version follows from the commits: `fix` → patch, `feat` → minor, `feat!`
 
 A single version for the whole repository until the first npm publication; after that, one version per component (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#versions)).
 
+## Issues, slices and modes
+
+Work is planned in three levels (see [docs/reframing.md](docs/reframing.md) §5): a **milestone** (an outcome a person can see), a **project** (an issue of type Feature, with sub-issues) and a **slice** (a sub-issue of type Task: one agent, one pull request, a day or two). A slice is vertical, described by behaviour rather than files, and has the sections What to build, Context, Out of scope, Acceptance, Verification and Mode. Use the matching issue form; labels and milestones are listed in [.github/labels.yml](.github/labels.yml) and [.github/milestones.md](.github/milestones.md).
+
+Each slice is **AFK** (an agent finishes alone) or **HITL** (a person must take a named decision, and the slice says when). Blocked-by is a native dependency link, not a line of text. A slice that is ready for an agent carries `ready-for-agent`; one where an agent stopped carries `needs-human`. A `spike` is a question whose output is a document in `docs/spikes/`.
+
+Rules for a contributor, human or agent, taking a slice:
+
+1. One slice, one branch (`feat/<issue>-<slug>`), one pull request that says `Closes #n`. One worktree per agent.
+2. Read the issue, its parent and the decisions it cites. Do not widen the scope: file what you find as a new issue.
+3. Tests first where the slice has behaviour. `vitest` on touched files while working, `bun run check` once before pushing.
+4. Stop and ask (comment, `needs-human`) when the slice needs a change to the public API in `docs/sdk.md`, to a contract's semantics, to a dependency rule or to the manifest schema, or when acceptance is ambiguous.
+5. A choice between two real options is a decision: add it to `docs/DECISIONS.md` in the same pull request.
+6. A new package, app or crate comes with its `moon.yml`, its `tsconfig.json` and its line in `docs/ARCHITECTURE.md`.
+7. The pull request states what was verified and what was not.
+
 ## Reporting a bug or suggesting an idea
 
 Open an issue with the matching template. For a security vulnerability, follow [SECURITY.md](SECURITY.md) and do not open a public issue.

@@ -1,0 +1,31 @@
+name: Spike
+description: A question whose output is a document in docs/spikes/
+type: Task
+labels: [spike]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: The one question to answer.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Parent project, decisions (D-n), what is already known.
+  - type: textarea
+    id: output
+    attributes:
+      label: Expected output
+      description: A document in `docs/spikes/<slug>.md` that states the answer, the evidence and the recommendation. No production code.
+    validations:
+      required: true
+  - type: input
+    id: timebox
+    attributes:
+      label: Time box
+      placeholder: one day
+    validations:
+      required: true
