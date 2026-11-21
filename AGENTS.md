@@ -16,3 +16,20 @@ Monorepo for the Forgeron SDK, CLI, runtime, platform and templates. Read [docs/
 - Respect the rules in `.dependency-cruiser.cjs`: never import between apps; the runtime stays free of `node:*`; templates only use the public API.
 - No real secret in the repository, tests, fixtures or logs. Upstreams (Odoo, Microsoft) are simulated in tests.
 - Versions pinned exactly in `package.json` files (no `^`).
+
+## Issues and slices
+
+Work is cut as in [docs/reframing.md](docs/reframing.md) §5: milestone, project (issue of type Feature with sub-issues), slice (sub-issue of type Task: one agent, one pull request, a day or two). A slice is vertical and described by behaviour. Its form is `.github/ISSUE_TEMPLATE/task.yml`; labels are in `.github/labels.yml`.
+
+- A slice has a mode. **AFK**: an agent finishes alone. **HITL**: a person must take a named decision; do the part that does not depend on it, then stop and ask.
+- Take a slice labelled `ready-for-agent`. Blocked-by is a native dependency link: do not start a blocked slice.
+
+### Rules for an agent
+
+1. One slice, one branch (`feat/<issue>-<slug>`), one pull request that says `Closes #n`. One worktree per agent.
+2. Read the issue, the parent, the decisions it cites. Do not widen the scope: note what you find in a new issue.
+3. Tests first where the slice has behaviour. Run `vitest` on touched files while working, `bun run check` once before pushing.
+4. **Stop and ask** (comment, label `needs-human`) when the slice needs a change to the public API in `docs/sdk.md`, to a contract's semantics, to a dependency rule, to the manifest schema, or when acceptance is ambiguous.
+5. A choice between two real options is a decision: add it to `docs/DECISIONS.md` in the same pull request.
+6. A new package, app or crate comes with its `moon.yml`, its `tsconfig.json` and its line in `docs/ARCHITECTURE.md`.
+7. The pull request states what was verified and what was not.

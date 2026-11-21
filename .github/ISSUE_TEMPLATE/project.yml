@@ -1,0 +1,46 @@
+name: Project
+description: A deliverable made of slices (docs/reframing.md §5.2)
+type: Feature
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A project is an issue of type Feature. Create its slices as sub-issues (type Task). It has a spec in `docs/` when the outcome is not obvious. Set the milestone and add one or more `layer:*` labels.
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What a person can see or do once this is delivered.
+    validations:
+      required: true
+  - type: input
+    id: appetite
+    attributes:
+      label: Appetite
+      description: How much time this is worth, as a ceiling.
+      placeholder: two weeks
+    validations:
+      required: true
+  - type: textarea
+    id: slices
+    attributes:
+      label: Slices
+      description: The vertical slices, one line each, with their mode. They become sub-issues. Cut a wide refactor as expand, migrate, contract.
+      placeholder: |
+        - [ ] Slice one (AFK)
+        - [ ] Slice two (HITL, decision D-n)
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks
+  - type: textarea
+    id: exit
+    attributes:
+      label: Exit criteria
+      description: Checkable statements that close the project.
+      value: "- [ ] "
+    validations:
+      required: true
