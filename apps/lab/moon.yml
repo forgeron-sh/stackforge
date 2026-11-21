@@ -1,6 +1,7 @@
 # `apps/lab`: lab.forgeron.sh, the index of the lab's projects and papers.
 id: "lab-site"
 language: typescript
+tags: ["layer-docs"]
 
 tasks:
   dev:

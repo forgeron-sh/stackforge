@@ -4,6 +4,7 @@
 # `.prototools`); the `wasm` tasks also need wasm-bindgen-cli (the crate's exact version) and
 # wasm-opt (binaryen).
 language: rust
+tags: ["layer-design"]
 
 workspace:
   inheritedTasks:

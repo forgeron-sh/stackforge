@@ -410,6 +410,34 @@ const cases: Case[] = [
       [`packages/registry/src/modules/catalog/${F}_target.ts`]: STUB,
     },
   },
+  {
+    rule: "contracts-is-a-leaf",
+    files: {
+      [`packages/contracts/src/${F}.ts`]: `import "../../sdk/src/${F}_target.ts";\n`,
+      [`packages/sdk/src/${F}_target.ts`]: STUB,
+    },
+  },
+  {
+    rule: "provider-imports-contracts-only",
+    files: {
+      [`packages/provider-cloudflare/src/${F}.ts`]: `import "../../runtime/src/${F}_target.ts";\n`,
+      [`packages/runtime/src/${F}_target.ts`]: STUB,
+    },
+  },
+  {
+    rule: "tools-and-sdk-import-no-provider",
+    files: {
+      [`templates/crm/tests/${F}.ts`]: `import "../../../packages/provider-anvil/src/${F}_target.ts";\n`,
+      [`packages/provider-anvil/src/${F}_target.ts`]: STUB,
+    },
+  },
+  {
+    rule: "engine-services-do-not-import-the-gateway",
+    files: {
+      [`packages/metering/src/${F}.ts`]: `import "../../../apps/gateway/src/${F}_target.ts";\n`,
+      [`apps/gateway/src/${F}_target.ts`]: STUB,
+    },
+  },
 ];
 
 // Every declared rule must have a case, and vice versa.

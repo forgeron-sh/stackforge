@@ -1,4 +1,5 @@
 language: typescript
+tags: ["layer-design"]
 
 tasks:
   generate:
