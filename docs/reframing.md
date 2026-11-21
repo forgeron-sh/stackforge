@@ -26,7 +26,7 @@ Second round, same day:
 
 Third round, same day:
 
-- **The prototypes are the reference.** Every tool and every screen of the shell is built from its mock in `docs/prototypes/`; an issue that builds one names its mock. The mocks' charter and sources live outside the repository today and are brought in (R-08).
+- **The prototypes are the reference.** Every tool and every screen of the shell is built from its mock in `docs/prototypes/`; an issue that builds one names its mock. The mocks' charter and sources are in `docs/prototypes/src/` (R-08).
 - **Three pilot tools are carried through every milestone: Notes, CRM and Tasks.** They are not built at the end. Each milestone ends with an issue that ports them to what the milestone delivered (C-13, A-12, F-10, E-12), so each milestone is proved on real tools; M5 finishes them from their mocks and adds Contacts and Helpdesk.
 - **Observability is added.** It was only an export from Anvil (V-04). It becomes a contract of wave 2, a collection on both providers (E-13) and the screens the `console-home` mock already draws (E-14).
 
