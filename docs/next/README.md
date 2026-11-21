@@ -22,7 +22,7 @@ Studies behind the choices are in [`../spikes/`](../spikes/): `runtime-workerd.m
 
 | Layer     | Is                                     | Lives in                                                                                         |
 | --------- | -------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Suite     | the tools we ship                      | `tools/`                                                                                         |
+| Suite     | the tools we ship                      | `templates/`                                                                                     |
 | Design    | what tools are drawn with              | `packages/ui`, `icons`, the editors                                                              |
 | Framework | what a tool author and their agent use | `packages/sdk`, `compiler`, `manifest`, `harness`, `apps/cli`                                    |
 | Engine    | what coordinates tools                 | `apps/gateway`, `apps/shell`, `packages/registry`, `bridges`, `ai-gateway`, `metering`, `kernel` |

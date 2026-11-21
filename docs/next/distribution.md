@@ -44,7 +44,7 @@ What keeps merges small:
 ## Publishing
 
 - A workspace may offer its own tools to others by making its repository, or a part of it, a marketplace (D-116).
-- Our catalog is the `tools/` directory of this repository, released tool by tool (`crm@1.2.0`).
+- Our catalog is the `templates/` directory of this repository, released tool by tool (`crm@1.2.0`).
 
 ## Open questions
 

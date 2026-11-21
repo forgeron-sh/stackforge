@@ -45,7 +45,7 @@ Rules:
 - `tools/<name>/` is the only place a tool may be. The name of the folder is the name of the tool.
 - A tool imports from `shared/` and from the public packages. It never imports another tool's files: it reaches another tool through a bridge or a call. A lint rule and the build both refuse it.
 - A bridge lives outside both tools it connects, in `bridges/`. Neither tool depends on the other; the bridge depends on both.
-- Our own repository follows the same layout under `tools/`, so the suite we ship is the first user of what we ask of customers.
+- Our own repository keeps its tools in `templates/` (D-166); the suite we ship is still the first user of the framework, with the same rules between tools.
 
 ## 2. A tool
 

@@ -17,7 +17,7 @@ These supersede the matching lines below, which are kept as written until the do
 
 Second round, same day:
 
-- **D3 settled: our own tools live in this repository under `tools/`.**
+- **D3 settled: our own tools live in this repository.** Amended the same day (D-166): they stay in `templates/`; `tools/` is the layout of a customer's workspace repository.
 - **D4 settled: one binary, `anvil dev` and `anvil serve`.**
 - **D5 settled (validated by the owner).** The owner wants a serverless-style runtime and asked for Deno and Bun to be compared with workerd by running them. Three spikes: [`spikes/runtime-workerd.md`](spikes/runtime-workerd.md), [`spikes/runtime-deno-bun.md`](spikes/runtime-deno-bun.md), [`spikes/runtime-landscape.md`](spikes/runtime-landscape.md). Decision, in [`next/runtime.md`](next/runtime.md): Anvil supervises `workerd`, **one process per tool, started on demand and stopped when idle**, with the data held by Anvil's own services. Deno is ruled out (its development ends in a year); Bun is the fallback; a shared `workerd` process is ruled out (one looping tool froze all the others).
 - **D6 settled: D-085 stands** (Apache-2.0 for what a tool imports and runs, AGPL-3.0 for the platform), Anvil goes with the platform, and the site's copy is corrected.
@@ -79,7 +79,7 @@ Each has a recommendation. Together they are the content of one new entry in `DE
 | --- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | D1  | Is Forgeron "an ERP"?                           | **Inside: yes. On the page: no.** We build ERP-class coverage (a suite on one kernel), and we keep saying "Forge your internal tools". The landing's villain is the _monolithic, per-module-billed_ ERP; our answer is the same coverage as independent tools on a shared engine. The opening and `/wild-erp` stay true. |
 | D2  | Delete `apps/console` now?                      | **Yes, in the first milestone**, replaced by a placeholder page. The admin MCP and the CLI already cover every admin action, so no capability is lost. A new shell is rebuilt later from `docs/prototypes/console-home.html`. Cost: the self-hosted install loses its screens until then.                                |
-| D3  | Where do first-party tools live?                | **In this repository, under `tools/`** (reverses D-114 for first-party tools). The framework is about to break its API; the suite must break and be fixed in the same pull request. Split out when the SDK reaches 1.0.                                                                                                  |
+| D3  | Where do first-party tools live?                | **In this repository, in `templates/`** (amended by D-166, first written as `tools/`; reverses D-114 for first-party tools). The framework is about to break its API; the suite must break and be fixed in the same pull request. Split out when the SDK reaches 1.0.                                                    |
 | D4  | One Rust runtime or two (Anvil and a mini one)? | **One binary, `anvil`, two profiles**: `anvil dev` and `anvil serve`. Same code paths, different configuration (persistence, TLS, backups, limits), so one conformance suite covers both.                                                                                                                                |
 | D5  | How does Anvil run TypeScript?                  | **It supervises `workerd`** (Cloudflare's open-source runtime, Apache-2.0 **[v]**) and implements our contracts in Rust behind it. We do not embed V8 ourselves and do not go to WASM now. See §4.3.                                                                                                                     |
 | D6  | Licences                                        | Keep D-085 (Apache-2.0; AGPL-3.0 for the engine), put `anvil` under AGPL-3.0 with the engine, and fix the landing copy. Whether the engine should move to a fair-source licence is a business call left to the owner.                                                                                                    |
@@ -90,7 +90,7 @@ Five layers. The first three are the owner's words (engine, framework, platforms
 
 ```mermaid
 flowchart TB
-  subgraph Suite["Suite — first-party tools (tools/)"]
+  subgraph Suite["Suite — first-party tools (templates/)"]
     T["Contacts · CRM · Helpdesk · Tasks · Notes · Invoices · …"]
   end
   subgraph Design["Design — ui, icons, editors"]
@@ -177,7 +177,7 @@ Folders are not moved: a layer is a moon tag and an issue label, not a directory
 | `@forgeron/harness`             | framework | skills, recipes, `llms.txt`, lint rules; what an agent loads to work on a tool                      | new    |
 | `apps/shell`                    | engine    | the workspace UI, rebuilt from the `console-home` mock on `@forgeron/ui`                            | new    |
 | `apps/console`                  | —         | deleted                                                                                             | delete |
-| `tools/*`                       | suite     | first-party tools; `templates/` is renamed                                                          | rename |
+| `templates/*`                   | suite     | first-party tools; `templates/` keeps its name (D-166)                                              | rename |
 | `crates/anvil*`                 | platform  | §4.3                                                                                                | new    |
 
 Dependency rules to add: `contracts` is a leaf; tools and `sdk` import no provider; a provider imports `contracts` and nothing else of ours; `kernel`, `bridges`, `ai-gateway` and `metering` never import the gateway.
@@ -371,7 +371,7 @@ The repository says what we are building, and the old surface is gone.
 | R-02 | Delete `apps/console`; the gateway serves a placeholder; build, CI, release artifact and knip follow; `console-ux.md` archived                                            | AFK  |
 | R-03 | Issue forms, labels, types, milestones as in §5; `CONTRIBUTING.md` and `AGENTS.md` carry the rules; install and set up the skills                                         | AFK  |
 | R-04 | Rewrite `README.md`, `white-paper.md` and `ARCHITECTURE.md` to the five layers; fix the licence line on the site                                                          | HITL |
-| R-05 | Rename `templates/` to `tools/`; drop `dashboard` or fold it into CRM; dependency rules and CI follow                                                                     | AFK  |
+| R-05 | Dropped (D-166): `templates/` keeps its name                                                                                                                              | —    |
 | R-06 | Add layer tags to every `moon.yml` and the dependency rules of §4.2 with their self-tests                                                                                 | AFK  |
 | R-07 | Rebuild the landing's opening around a company on disparate tools; decide what becomes of `/wild-erp`                                                                     | HITL |
 | R-08 | Bring the prototypes' charter (`BRIEF.md`) and sources into the repository beside `docs/prototypes/`, so an agent building from a mock can read the rules it was drawn by | AFK  |
@@ -419,18 +419,18 @@ A tool's manifest names no Cloudflare product, every wave-1 resource works on a 
 
 An agent given one sentence adds a model, a view and a bridge to a tool, and the checks tell it when it is wrong.
 
-| Id   | Issue                                                                                                                                       | Mode |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
-| F-01 | Spec: `defineModel` and the file conventions, written into `sdk.md` after a grilling session                                                | HITL |
-| F-02 | `defineModel`: table, validators, default list and form, MCP schema from one definition                                                     | AFK  |
-| F-03 | Load-time validation and the error catalogue: code, file, fix, `--json`                                                                     | AFK  |
-| F-04 | `forgeron plan` and `apply`; `--json` and `--yes` on every command                                                                          | AFK  |
-| F-05 | `forgeron add` for resources, models, views, jobs                                                                                           | AFK  |
-| F-06 | `@forgeron/harness`: skills pack, lint rules, `llms.txt`, Markdown docs; the scaffolded `AGENTS.md` points at them                          | AFK  |
-| F-07 | Plugins: the typed contribution contract and one real plugin (kanban on any model)                                                          | HITL |
-| F-08 | Recipes: the format and three recipes (add a field, a renewal page, a weekly digest)                                                        | AFK  |
-| F-09 | Testing harness: in-memory providers, a typed test client, fixtures                                                                         | AFK  |
-| F-10 | Pilots on framework 2: CRM, Notes and Tasks rewritten with `defineModel` and the new layout, in a workspace repository shape under `tools/` | AFK  |
+| Id   | Issue                                                                                                                                                                | Mode |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| F-01 | Spec: `defineModel` and the file conventions, written into `sdk.md` after a grilling session                                                                         | HITL |
+| F-02 | `defineModel`: table, validators, default list and form, MCP schema from one definition                                                                              | AFK  |
+| F-03 | Load-time validation and the error catalogue: code, file, fix, `--json`                                                                                              | AFK  |
+| F-04 | `forgeron plan` and `apply`; `--json` and `--yes` on every command                                                                                                   | AFK  |
+| F-05 | `forgeron add` for resources, models, views, jobs                                                                                                                    | AFK  |
+| F-06 | `@forgeron/harness`: skills pack, lint rules, `llms.txt`, Markdown docs; the scaffolded `AGENTS.md` points at them                                                   | AFK  |
+| F-07 | Plugins: the typed contribution contract and one real plugin (kanban on any model)                                                                                   | HITL |
+| F-08 | Recipes: the format and three recipes (add a field, a renewal page, a weekly digest)                                                                                 | AFK  |
+| F-09 | Testing harness: in-memory providers, a typed test client, fixtures                                                                                                  | AFK  |
+| F-10 | Pilots on framework 2: CRM, Notes and Tasks rewritten with `defineModel` and the new layout, in a workspace repository shape (`tools/` in the customer's repository) | AFK  |
 
 ### M4 — Engine services
 
