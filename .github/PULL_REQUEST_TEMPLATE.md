@@ -4,7 +4,7 @@
 
 ## Why
 
-<!-- The problem solved or the need covered. Link the issue if there is one: Closes #… -->
+<!-- The problem solved or the need covered. Name the mission (MIS-nnnn) or link the issue if there is one: Closes #… -->
 
 ## How to test
 

@@ -1,6 +1,6 @@
 # Forgeron monorepo architecture
 
-> Status: proposal (October 22, 2026), to be validated by the team. It derives from [`white-paper.md`](white-paper.md), [`sdk.md`](sdk.md) and the lessons of the Toolbox POC. Decisions and their rationale are kept in [`DECISIONS.md`](DECISIONS.md); this document gives the outcome.
+> Status: proposal (October 22, 2026), to be validated by the team. It derives from [`white-paper.md`](white-paper.md), [`sdk.md`](sdk.md) and the lessons of the Toolbox POC. Decisions and their rationale are kept in [`work/decisions/`](../work/decisions/); this document gives the outcome.
 
 This document describes **the repository that builds Forgeron**: the SDK, the CLI, the runtime, the platform and the templates. It does not describe the shape of a tool written with Forgeron, which is the subject of `sdk.md`, nor how a tool lives once written, which is [`lifecycle.md`](lifecycle.md).
 
@@ -364,7 +364,7 @@ The white paper's roadmap groups these steps into four phases: phase 1 is steps 
 
 ## Open decisions
 
-Decisions already made are in [`DECISIONS.md`](DECISIONS.md). Still open:
+Decisions already made are in [`work/decisions/`](../work/decisions/). Still open:
 
 | Decision                                                                     | Blocks                       | Known state                                                                                                                                                                     |
 | ---------------------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

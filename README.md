@@ -40,4 +40,4 @@ Found a security issue? Do not open a public issue: follow the [security policy]
 
 ## License
 
-Apache-2.0, except `apps/gateway`, which is AGPL-3.0-only. See [D-085](docs/DECISIONS.md) for the reasons, and each folder's `LICENSE`.
+Apache-2.0, except `apps/gateway`, which is AGPL-3.0-only. See [DEC-0085](work/decisions/DEC-0085-licence-apache-2-0-for-what-a-tool-imports-and.md) for the reasons, and each folder's `LICENSE`.

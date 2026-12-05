@@ -1,6 +1,6 @@
 # @forgeron/flow
 
-The node-graph editor on [`@forgeron/canvas`](../canvas/README.md): nodes with typed ports, edges, groups, a layered auto-layout and the run state of each node and edge. Used by Flows and the console automations, with the automation blocks of `@forgeron/ui` as its nodes and panels. Decision: D-148 in [`docs/DECISIONS.md`](../../docs/DECISIONS.md).
+The node-graph editor on [`@forgeron/canvas`](../canvas/README.md): nodes with typed ports, edges, groups, a layered auto-layout and the run state of each node and edge. Used by Flows and the console automations, with the automation blocks of `@forgeron/ui` as its nodes and panels. Decision: DEC-0148 in [`work/decisions/`](../../work/decisions/).
 
 Internal package; the API is not frozen.
 

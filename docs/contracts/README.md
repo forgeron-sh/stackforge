@@ -99,7 +99,7 @@ The suite writes a report (`conformance/<provider>/<contract>@<version>.json`: p
 ## How to add a contract
 
 1. Write `docs/contracts/<name>.md` with the nine sections of the wave-1 files: purpose, declaration, interface, guarantees, non-guarantees, limits, errors, conformance, open questions. Cite the provider documentation next to each figure; mark what could not be checked **UNVERIFIED**.
-2. Record the decision in `DECISIONS.md`, with the open questions answered.
+2. Record the decision in `work/decisions/`, with the open questions answered.
 3. Add the interface and its error codes to `@forgeron/contracts` (a leaf: it imports nothing).
 4. Add the cases to `@forgeron/conformance`, one or more per guarantee and per non-guarantee chaos, named after the ids.
 5. Implement it in each provider until the suite passes; add the manifest key and its approval text (`sdk.md` §3) last.

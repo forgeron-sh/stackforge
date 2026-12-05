@@ -1,6 +1,6 @@
 # @forgeron/canvas
 
-The shared engine of the editors that work on an infinite surface: pan and zoom, world and screen coordinates, the pixel grid and snapping, hit testing, box and lasso selection, move, resize and nudge, undo and redo, JSON, the minimap, fitting the view and the canvas keys. It knows nothing of what an item is: `@forgeron/flow` (nodes and edges), `@forgeron/draw` (whiteboard) and the data hub's schema diagram define their kinds on top of it. Decision: D-148 in [`docs/DECISIONS.md`](../../docs/DECISIONS.md).
+The shared engine of the editors that work on an infinite surface: pan and zoom, world and screen coordinates, the pixel grid and snapping, hit testing, box and lasso selection, move, resize and nudge, undo and redo, JSON, the minimap, fitting the view and the canvas keys. It knows nothing of what an item is: `@forgeron/flow` (nodes and edges), `@forgeron/draw` (whiteboard) and the data hub's schema diagram define their kinds on top of it. Decision: DEC-0148 in [`work/decisions/`](../../work/decisions/).
 
 Internal package; the API is not frozen. The chrome around a canvas (toolbars, inspectors, menus) comes from `@forgeron/ui`; canvas imports ui, never the other way.
 

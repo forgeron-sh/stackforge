@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 // Spike FOR-14: can an action get all-or-nothing writes on D1, and through which API?
 // Each test is one finding, measured on the local D1 of Miniflare (workerd); the answer is
-// recorded in docs/DECISIONS.md (D-012). The local D1 runs the same engine as the remote one,
+// recorded in work/decisions/ (DEC-0012). The local D1 runs the same engine as the remote one,
 // but nothing here was run against a remote database.
 
 const worker = `
