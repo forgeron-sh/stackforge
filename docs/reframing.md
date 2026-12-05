@@ -269,6 +269,8 @@ Each tool is built from its mock in `docs/prototypes/`. Not promised: accounting
 
 ## 5. How we work
 
+> Since 2026-12-05 work is planned and recorded in [`work/`](../work/README.md) with the Nanofactory method ([`.nanofactory/METHOD.md`](../.nanofactory/METHOD.md)); this section is kept as written.
+
 ### 5.1 Skills
 
 - **Adopt** `mattpocock/skills` (MIT **[v]**), several of which are already installed here: `to-spec`, `to-tickets`, `grilling`, `tdd`, `domain-modeling`, `code-review`, `pr`, `writing-for-agents`. Its ticket model (vertical slices, native blocked-by links, a `ready-for-agent` label) is the base of ours.
@@ -344,6 +346,8 @@ gh api -X POST repos/forgeron-sh/monorepo/issues/N/dependencies/blocked_by -F is
 Setting an issue's type through `gh` is **[u]** and is checked in R-03.
 
 ## 6. Roadmap
+
+> Since 2026-12-05 each milestone below is a delivery in [`work/deliveries/`](../work/deliveries/) (M0 is DLV-0001, M7 is DLV-0008), tracked in [`work/plan.md`](../work/plan.md); this section is kept as written.
 
 ```mermaid
 flowchart LR
