@@ -4,22 +4,22 @@ How the product is built, as it is now. Optional: fill a section when it starts 
 
 ## Components
 
-| Id | Component | Role | Where |
-| --- | --- | --- | --- |
+| Id  | Component | Role | Where |
+| --- | --------- | ---- | ----- |
 
 ## Conventions
 
-| Id | Convention | Why |
-| --- | --- | --- |
+| Id  | Convention | Why |
+| --- | ---------- | --- |
 
 ## Pitfalls
 
-| Id | Pitfall | How to avoid it |
-| --- | --- | --- |
+| Id  | Pitfall | How to avoid it |
+| --- | ------- | --------------- |
 
 ## Libraries and tools
 
 | Name | Ring | Why |
-| --- | --- | --- |
+| ---- | ---- | --- |
 
 Ring: `adopt`, `trial`, `assess`, `hold`.

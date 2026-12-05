@@ -14,12 +14,12 @@ Repository layout and components: `docs/ARCHITECTURE.md`; public API: `docs/sdk.
 
 ## Glossary
 
-| Id | Term | Meaning |
-| --- | --- | --- |
+| Id  | Term | Meaning |
+| --- | ---- | ------- |
 
 ## Features
 
-| Id | Feature | Status | Since |
-| --- | --- | --- | --- |
+| Id  | Feature | Status | Since |
+| --- | ------- | ------ | ----- |
 
 Status: `proposed`, `building`, `live`, `deprecated`, `removed`.

@@ -17,6 +17,7 @@
     "**/*.generated.ts",
     "packages/ui/tokens/tokens.css",
     "assets/design-system/components/**",
-    "docs/prototypes/src/**"
+    "docs/prototypes/src/**",
+    ".nanofactory/**"
   ]
 }
