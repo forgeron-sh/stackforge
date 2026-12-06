@@ -869,7 +869,10 @@ function TreeFromItems<D = unknown>({
     setEditing(null);
     const next = value?.trim();
     if (next && next !== node.label) onRename?.(node.id, next);
-    requestAnimationFrame(() => focusItem(node.id));
+    // A rename started before this frame keeps its field: taking the focus would blur and commit it.
+    requestAnimationFrame(() => {
+      if (!root.current?.querySelector(".fg-tree-rename")) focusItem(node.id);
+    });
   };
 
   // What the tree does not know: Alt + arrows move the node, F2 renames it.

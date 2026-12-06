@@ -46,7 +46,8 @@ beforeAll(async () => {
   memory = await createMemoryD1();
   const d1 = memory as unknown as D1Database;
   await migratePlatform(d1);
-  registry = createRegistry(d1);
+  // The gateway's clock, not the machine's: seats are counted per month of `now`.
+  registry = createRegistry(d1, { now: () => now });
   const tool = await registry.createTool({ workspace: "acme", name: "crm" });
   const built = await registry.recordBuild(tool.id, {
     fingerprint: "seed",
