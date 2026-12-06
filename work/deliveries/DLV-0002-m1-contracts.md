@@ -23,9 +23,9 @@ A tool's manifest names no Cloudflare product, every wave-1 resource works on a 
 
 From `docs/reframing.md` §7, risk 4: **Contract drift between providers.** The conformance suite against real Cloudflare (C-07) is not optional.
 
-## Missions
+## Roadmap items
 
-The roadmap items of the milestone, with their id, mode (AFK: an agent finishes alone; HITL: a person takes a named decision) and, when done, their pull request. Past items have no mission file; a mission written for an open item names its id.
+The roadmap items of the milestone, with their id, mode (AFK: an agent finishes alone; HITL: a person takes a named decision) and, when done, their pull request. Past items have no mission file. A mission written for an open item names its id; the delivery's missions are those whose `delivery` field names it.
 
 - [ ] C-01 · HITL — Settle the open questions of the six contracts in `docs/contracts/` (queue outbox, one schedule trigger on the gateway, gateway-signed blob links, secrets per channel, `ttl` floor, no read sessions); mark each contract accepted
 - [ ] C-02 · AFK — `@forgeron/contracts`: wave-1 interfaces and error codes, as accepted

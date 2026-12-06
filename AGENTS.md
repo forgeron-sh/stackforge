@@ -27,7 +27,7 @@ Work is planned and recorded in [`work/`](work/README.md) with the Nanofactory m
 ### Rules for an agent
 
 1. One mission, one branch (`feat/MIS-nnnn-<slug>`), one pull request that names the mission. One worktree per agent.
-2. Read the mission, its delivery and the decisions it lists. Do not widen the scope: note what you find as a ticket in `triage` in `work/tickets.md`.
+2. Read the mission, its delivery and the decisions it lists. Do not widen the scope: note what you find as a ticket without a number in `work/tickets/triage/`.
 3. Tests first where the mission has behaviour. Run `vitest` on touched files while working, `bun run check` once before pushing.
 4. **Stop and ask** (set the mission `human`, and a `QST` ticket when the question outlives the session) when the mission needs a change to the public API in `docs/sdk.md`, to a contract's semantics, to a dependency rule, to the manifest schema, or when acceptance is ambiguous.
 5. A choice between two real options is a decision: a `proposed` file in `work/decisions/` (skill `nf-decide`) in the same pull request; only the owner accepts it.
@@ -42,9 +42,12 @@ Work is planned and recorded in `work/` with the Nanofactory method: read `.nano
 
 - Decisions in `work/decisions/` are the authority when `accepted`. Do not build on a `proposed` one. Only a human changes a decision's status.
 - The next mission belongs to the `active` delivery of `work/plan.md`: the first `ready` one whose `depends_on` are all `done`.
-- One agent runs a mission end to end (skill `nf-run`). A second, fresh agent reviews only when the mission's `review` field names a trigger (`.nanofactory/review.md`).
+- One agent runs a mission end to end (skill `nf-run`). It claims the mission by pushing its branch first; a branch that exists means the mission is taken. Past its `budget`, it stops with `problem`.
+- A mission writes only its folder, the code, and the tickets it creates or closes. A finding becomes a ticket without a number in `work/tickets/triage/`; numbers are given when tickets are sorted (`nf-plan`).
+- A second, fresh agent reviews only when the mission's `review` field names a trigger (`.nanofactory/review.md`).
 - A choice between real options is a decision (`nf-decide`); if it needs measuring, a bench first (`nf-bench`).
 - Stop and ask only in the cases of `.nanofactory/METHOD.md` section 6.
-- Statuses, report, tickets and the line in `work/log.md` go in the same pull request as the code. Non-blocking findings become tickets in `triage` in `work/tickets.md`.
+- Several missions at once: skill `nf-orchestrate`. An orchestrator merges alone only `afk` missions without review and with green CI; the owner merges the rest.
+- Run `python3 .nanofactory/check.py` before pushing.
 
 <!-- codebase:end -->

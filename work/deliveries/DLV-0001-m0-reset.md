@@ -22,9 +22,9 @@ The repository says what we are building, and the old surface is gone.
 
 From `docs/reframing.md` §7, risk 5: **Deleting the console before the shell exists.** Accepted; the admin MCP covers it meanwhile.
 
-## Missions
+## Roadmap items
 
-The roadmap items of the milestone, with their id, mode (AFK: an agent finishes alone; HITL: a person takes a named decision) and, when done, their pull request. Past items have no mission file; a mission written for an open item names its id.
+The roadmap items of the milestone, with their id, mode (AFK: an agent finishes alone; HITL: a person takes a named decision) and, when done, their pull request. Past items have no mission file. A mission written for an open item names its id; the delivery's missions are those whose `delivery` field names it.
 
 - [x] R-01 · HITL · #243 — Done: D-165 records the eight decisions
 - [x] R-02 · AFK · #244 — Delete `apps/console`; the gateway serves a placeholder; build, CI, release artifact and knip follow; `console-ux.md` archived

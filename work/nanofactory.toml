@@ -1,0 +1,6 @@
+# History before the migration to Nanofactory 0.3.0: exempt from the 0.3-only checks.
+[legacy]
+DEC = 167
+DEF = 24
+DLV = 8
+QST = 23

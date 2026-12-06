@@ -21,9 +21,9 @@ What makes separate tools one product.
 
 None named in `docs/reframing.md` §7.
 
-## Missions
+## Roadmap items
 
-The roadmap items of the milestone, with their id, mode (AFK: an agent finishes alone; HITL: a person takes a named decision) and, when done, their pull request. Past items have no mission file; a mission written for an open item names its id.
+The roadmap items of the milestone, with their id, mode (AFK: an agent finishes alone; HITL: a person takes a named decision) and, when done, their pull request. Past items have no mission file. A mission written for an open item names its id; the delivery's missions are those whose `delivery` field names it.
 
 - [ ] E-01 · AFK — Bridges, events: versioned schemas, the outbox, cross-tool subscription
 - [ ] E-02 · HITL — Bridges, links: `defineLink`, the link store, graph read with permission checks
