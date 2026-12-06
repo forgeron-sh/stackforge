@@ -225,6 +225,30 @@ describe("Tree", () => {
     expect(onRename).toHaveBeenCalledTimes(1);
   });
 
+  it("keeps a new rename open when the focus from the last one comes back late", async () => {
+    // A slow machine runs the frame that refocuses the row after the second F2: it must not blur
+    // and so commit the new field.
+    const frames: FrameRequestCallback[] = [];
+    const raf = vi.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => {
+      frames.push(cb);
+      return frames.length;
+    });
+    try {
+      const onRename = vi.fn<(...args: any[]) => void>();
+      const el = await mount(h(Tree, { items: PAGES, onRename }));
+      await key(treeItem(el, "notes"), "F2");
+      await key(q(el, "input.fg-tree-rename"), "Enter");
+      await key(treeItem(el, "notes"), "F2");
+      await act(async () => {
+        for (const frame of frames.splice(0)) frame(0);
+      });
+      expect(el.querySelector("input.fg-tree-rename")).not.toBeNull();
+      expect(onRename).not.toHaveBeenCalled();
+    } finally {
+      raf.mockRestore();
+    }
+  });
+
   it("filters to the matches, opens the way and marks the words", async () => {
     const el = await mount(h(Tree, { items: PAGES, filter: "set" }));
     expect(items(el, "[role=treeitem]").map((e) => e.dataset.treeId)).toEqual([
