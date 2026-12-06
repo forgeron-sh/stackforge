@@ -22,9 +22,9 @@ An agent given one sentence adds a model, a view and a bridge to a tool, and the
 
 From `docs/reframing.md` §7, risk 3: **Agent-written customisations breaking on upgrade.** A stable public API, the manifest diff we already have, and customer tools tested against each release.
 
-## Missions
+## Roadmap items
 
-The roadmap items of the milestone, with their id, mode (AFK: an agent finishes alone; HITL: a person takes a named decision) and, when done, their pull request. Past items have no mission file; a mission written for an open item names its id.
+The roadmap items of the milestone, with their id, mode (AFK: an agent finishes alone; HITL: a person takes a named decision) and, when done, their pull request. Past items have no mission file. A mission written for an open item names its id; the delivery's missions are those whose `delivery` field names it.
 
 - [ ] F-01 · HITL — Spec: `defineModel` and the file conventions, written into `sdk.md` after a grilling session
 - [ ] F-02 · AFK — `defineModel`: table, validators, default list and form, MCP schema from one definition

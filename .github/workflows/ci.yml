@@ -37,6 +37,7 @@ jobs:
       - run: bun run neutral
       - run: bun run templates:check
       - run: bun run tokens:check
+      - run: bun run work:check
       # The templates are the SDK's integration tests (docs/ARCHITECTURE.md): they are built and tested here.
       - run: bun run test
       # The npm packages as a developer gets them (D-122): built, packed, installed from their archives

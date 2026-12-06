@@ -22,9 +22,9 @@ Milestone M2 of `docs/reframing.md` §6, carried over as it stood on 2026-12-05.
 
 From `docs/reframing.md` §7, risk 2: **The engine on Anvil (A-06).** Tools port easily; the gateway uses Cloudflare-specific pieces. This is the least known part of the plan and is spiked early.
 
-## Missions
+## Roadmap items
 
-The roadmap items of the milestone, with their id, mode (AFK: an agent finishes alone; HITL: a person takes a named decision) and, when done, their pull request. Past items have no mission file; a mission written for an open item names its id.
+The roadmap items of the milestone, with their id, mode (AFK: an agent finishes alone; HITL: a person takes a named decision) and, when done, their pull request. Past items have no mission file. A mission written for an open item names its id; the delivery's missions are those whose `delivery` field names it.
 
 - [ ] A-01 · HITL — Verify on Linux x64 and arm64 what the spike measured on macOS, and the five points of `next/runtime.md` §8; go or no-go on the pinned workerd
 - [ ] A-02 · AFK — `anvil-supervisor`: pinned workerd download checked against our own hash, one configuration and one process per tool, start on demand, idle stop, memory cap, watchdog with `SIGKILL`

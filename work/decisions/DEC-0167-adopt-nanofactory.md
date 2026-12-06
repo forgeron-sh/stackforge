@@ -1,6 +1,6 @@
 +++
 id = "DEC-0167"
-title = "The repository plans and records its work with Nanofactory v0.2, in work/"
+title = "The repository plans and records its work with Nanofactory 0.3.0, in work/"
 status = "proposed"
 kind = "process"
 gain = "One place for decisions, deliveries, missions and tickets, in files an agent reads and edits in the same pull request as the code; numbers kept, so a later move to Minifactory imports work/ as it is."
@@ -21,11 +21,11 @@ On 2026-12-05 the owner asked to port the Nanofactory method into this repositor
 
 ## Decision
 
-The repository adopts Nanofactory v0.2 (`.nanofactory/METHOD.md`, managed by the `nanofactory` layer):
+The repository adopts Nanofactory 0.3.0 (`.nanofactory/METHOD.md`, managed by the `nanofactory` layer):
 
 1. Decisions are files in `work/decisions/`. `D-nnn` became `DEC-0nnn` with the same number; each file keeps the entry's text and says `Former id: D-nnn`. `docs/DECISIONS.md` is a pointer and is no longer updated.
 2. The milestones of `docs/reframing.md` §6 are deliveries `DLV-0001` (M0) to `DLV-0008` (M7), with their items and their ids; `work/plan.md` holds the order, and DLV-0001 is `active`.
-3. A slice becomes a mission (`work/missions/`); its AFK or HITL mode becomes the mission's `mode` (`afk`, `hitl`). Open questions, including the open HITL items, are `QST` tickets in `work/tickets.md`.
+3. A slice becomes a mission (`work/missions/`); its AFK or HITL mode becomes the mission's `mode` (`afk`, `hitl`). Open questions, including the open HITL items, are `QST` tickets in `work/tickets/`.
 4. The issue forms other than `bug.yml` (and `config.yml`), `.github/labels.yml` and `.github/milestones.md` are removed. Bugs are still GitHub issues.
 5. `docs/reframing.md`, `docs/spikes/` and `docs/handoff/` stay where they are.
 
@@ -46,4 +46,4 @@ The repository adopts Nanofactory v0.2 (`.nanofactory/METHOD.md`, managed by the
 
 ## Delta
 
-- `+ CNV-0001` Work is planned and recorded in `work/` with Nanofactory v0.2; decisions are `work/decisions/DEC-nnnn-*.md`, `D-nnn` is `DEC-0nnn`.
+- `+ CNV-0001` Work is planned and recorded in `work/` with Nanofactory 0.3.0; decisions are `work/decisions/DEC-nnnn-*.md`, `D-nnn` is `DEC-0nnn`.

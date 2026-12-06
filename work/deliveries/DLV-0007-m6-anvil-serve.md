@@ -13,15 +13,15 @@ Milestone M6 of `docs/reframing.md` §6, carried over as it stood on 2026-12-05.
 
 ## Exit criteria
 
-- [ ] The doc gives no goal sentence; the placeholder of the former `.github/milestones.md` is to confirm (see QST in `work/tickets.md`).
+- [ ] The doc gives no goal sentence; the placeholder of the former `.github/milestones.md` is to confirm (see the QST tickets in `work/tickets/`).
 
 ## Risks
 
 None named in `docs/reframing.md` §7.
 
-## Missions
+## Roadmap items
 
-The roadmap items of the milestone, with their id, mode (AFK: an agent finishes alone; HITL: a person takes a named decision) and, when done, their pull request. Past items have no mission file; a mission written for an open item names its id.
+The roadmap items of the milestone, with their id, mode (AFK: an agent finishes alone; HITL: a person takes a named decision) and, when done, their pull request. Past items have no mission file. A mission written for an open item names its id; the delivery's missions are those whose `delivery` field names it.
 
 - [ ] V-01 · AFK — `anvil serve`: TLS and ACME, the front, limits
 - [ ] V-02 · AFK — Backups: WAL shipping to object storage, snapshots, `anvil restore`, a restore test
