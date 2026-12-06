@@ -8,7 +8,7 @@ This folder imagines the Forgeron SDK starting from concrete cases. Each example
 
 - [`white-paper.md`](white-paper.md) — the vision, the product, the targets, the business model, the roadmap.
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — the plan of the monorepo that builds Forgeron: apps, packages, templates, hosting modes, tooling, delivery.
-- [`DECISIONS.md`](DECISIONS.md) — the decision log, dated, with what was ruled out and why.
+- [`DECISIONS.md`](DECISIONS.md) — where the decision log went: the decisions are in [`../work/decisions/`](../work/decisions/), one file each, dated, with what was ruled out and why.
 - [`self-host.md`](self-host.md) — installing the platform on your own Cloudflare account with `forgeron platform install`.
 - [`design-system.md`](design-system.md) — the guidelines: colors, typography, logo, components. The files (tokens, fonts, logos) are in `../assets/`.
 - [`design-taste.md`](design-taste.md) — what the owner likes and doesn't in the lab design language, as before → after pairs.

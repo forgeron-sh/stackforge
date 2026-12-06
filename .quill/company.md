@@ -47,7 +47,7 @@ The open source building blocks published at `lab.forgeron.sh`: Icons, UI, Forge
 
 The repository's own status line is in `README.md` (design, November 2026). Released components are versioned in `CHANGELOG.md`; the lab projects carry their own status (stable, experimental).
 
-Check the current state before stating what is available: `CHANGELOG.md` (released versions), `apps/site/src/content/changelog/` (what the site announced), and `docs/DECISIONS.md` (decided, with dates).
+Check the current state before stating what is available: `CHANGELOG.md` (released versions), `apps/site/src/content/changelog/` (what the site announced), and `work/decisions/` (decided, with dates; only `accepted` ones are settled).
 
 ## What we never claim
 

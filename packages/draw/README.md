@@ -1,6 +1,6 @@
 # @forgeron/draw
 
-The whiteboard on [`@forgeron/canvas`](../canvas/README.md): shapes, sticky notes, text, lines and arrows bound to items, a pixel pen, frames and images, with PNG and SVG export. A minimal core and plugins: every feature is a plugin you add, remove or write. Board is built on it. Decisions: D-148 and D-154 in [`docs/DECISIONS.md`](../../docs/DECISIONS.md).
+The whiteboard on [`@forgeron/canvas`](../canvas/README.md): shapes, sticky notes, text, lines and arrows bound to items, a pixel pen, frames and images, with PNG and SVG export. A minimal core and plugins: every feature is a plugin you add, remove or write. Board is built on it. Decisions: DEC-0148 and DEC-0154 in [`work/decisions/`](../../work/decisions/).
 
 Internal package; the API is not frozen. The chrome (tool dock, style pickers, buttons) comes from `@forgeron/ui`; draw imports canvas and ui, never flow, richtext or Blueprint, and neither canvas nor ui imports draw.
 

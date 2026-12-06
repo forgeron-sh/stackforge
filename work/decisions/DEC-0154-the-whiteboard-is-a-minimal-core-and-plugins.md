@@ -1,0 +1,28 @@
++++
+id = "DEC-0154"
+title = "The whiteboard is a minimal core and plugins: every feature is a plugin of two halves"
+status = "accepted"
+kind = "architecture"
+gain = ""
+risk = ""
+size = ""
+size_means = ""
+review_if = ""
+from = ""
+superseded_by = ""
+amended_by = []
++++
+
+Former id: D-154
+
+- **Date**: 20/11/2026 · **Status**: Active · Builds on D-148, D-152
+- **Decision**: `@forgeron/draw` keeps in its core only the canvas items (select, move, resize, undo and redo, zoom, pan: `@forgeron/canvas`), the neutral part of the draw engine (it tracks the gesture and the undo step and calls the rules of the plugins) with the plugin host, and the board's JSON and clipboard format `forgeron/draw` version 1, unchanged. Everything else is a plugin: each item kind (rectangle, ellipse, diamond, sticky note, text, arrow, pixel pen, frame, image), each engine rule (arrows follow their items and stay bound to copies, frames carry and clip their items and settle membership, groups select together and copy as new groups), each tool and its key (R O D S T A P E F; V and H are the canvas's), the inspector panels, the actions (group, lock, align and distribute, duplicate, delete, z-order), each export (SVG, PNG, board JSON on the clipboard) and the interface itself (tool dock, properties panel, minimap). `variant` stays, as sugar for a preset, a plain list of plugins (`full`: everything that ships, behaviour, JSON and exports unchanged; `sketch`: shapes, notes, pen and eraser, no arrows, frames or images; `minimal`: a rectangle, a text and the dock); `<DrawEditor plugins={...}>` and `useDrawStore({ plugins })` take a list per instance (a new list rebuilds the editor body).
+- **Two halves**: a **core half** (`DrawPlugin`, no React, canvas React layer or ui): `id`, `name`, `description`, `requires`, the item `kinds` it owns (`KindSpec`: data type, canvas hit test and resize rule, `parse` for JSON validation, `paint` as SVG nodes, a far view, accessible words), `engineRules` (hooks run in the one undo step of the change: `carry`, `remove`, `settle`, `follow` after a change, `select` and `copy` on those commands), `json.migrate` for old kinds, `svg` rules for the export and `exports` (`ExportSpec`: id, name, mime, extension, run); and an **editor half** (`EditorPlugin`): its tools, how its kinds look and edit in the DOM, and what it contributes to the slots. Two entry points keep read-only places free of React: `@forgeron/draw/plugins` (core halves, presets, docs) and `@forgeron/draw/plugins/editor` (editor halves), one subpath per family on each side (`shapes`, `notes`, `lines`, `layout`, `media`, `export`, `ui`). Every core function (`parseBoard`, `exportSvg`, `paintItem`, `farPrimitives`, `createDrawEngine`, `createDrawStore`) takes the plugins and defaults to the `full` preset's core halves.
+- **Slots**: `tools` (id, key, cursor, pointer handlers, dock icon), `kinds` (DOM view of a kind, text typed in place), `panels` (per data type), `menu` (buttons of the action rows), `toolbar`, `keys`, `overlays`, `connect` (an end dragged onto an item), `surface` and `drop`, `exports` and `prepareExport` (browser-only exports), and `ui`. The interface plugins (`toolbar`, `inspector`, `minimap`) draw the slots; without one, that part of the interface is not there. Plugins are documented as data (`PluginDoc[]`).
+- **Graceful degradation**: an item whose kind no plugin of the editor knows is kept as is in the board JSON (`parseBoard(json, plugins, { unknown: "keep" })`; `parseBoard` refuses it by default), drawn as a labelled dashed box that can still be selected and moved, skipped by the exports, and written back untouched. The rules of a missing plugin do not run: a board of the `full` preset opens in `sketch` with its arrows and frames kept.
+- **Why**: the owner wants the editor as basic as possible, with features that can be added, removed and written by third parties, the way the page editor already is (D-152); one list of plugins says what an editor is, for the editor, the store, the JSON, the paint and the exports.
+- **Consequences**: `core/arrows`, `core/pen`, `core/frames`, `core/arrange` and `react/tools` move into the plugins (`createTools`, the old `Inspector` props and `ItemViewOptions.showEnds` change: the package API is not frozen); `parseBoard`, `exportSvg` and the engine take an optional plugin list; `draw-core-is-framework-free` and `draw-core-stays-neutral` cover `src/plugins/*.ts` and `src/plugins/docs/` and forbid `src/plugins/editor/`; `scripts/draw-boundary.test.ts` checks the half that dependency-cruiser cannot see; a golden board (every kind, written before the refactor) holds the JSON, the SVG exports and the paint of `full` byte for byte; the 2,618-item `q1-workshop` board reads and writes unchanged; the cost per item is one lookup of the kind (2,000 items: hit query, move with follow, paint and export within noise).
+- **Choices**: arrow binding lives inside `arrow`, so `sketch` has no arrows at all; `minimal` includes the dock so it is usable with a pointer; `DrawData` stays a closed union, so third-party kinds cast their data.
+- **Not verified**: touch, pen pressure, a real GPU (the far view), a screen reader on the new menus, wheel-step frame times in a browser.
+- **Not done**: a catalog and a site for the draw plugins, an `outline` field on `KindSpec` (arrows bound to a custom kind land on a rectangle outline), an open `DrawDataMap`, loading a plugin on demand.
+- **Applied in**: `packages/draw/`, `scripts/draw-boundary.test.ts`, `scripts/deps-selftest.ts`, `scripts/check-neutral.ts`, `.dependency-cruiser.cjs`, `apps/ui-gallery/src/pages/editors/draw.astro`.

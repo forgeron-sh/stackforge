@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 // Spike FOR-19: can the gateway issue tokens scoped to a tool, with the tools created and deleted
 // while it runs, though `workers-oauth-provider` fixes its resources at construction?
-// Answer in docs/DECISIONS.md (D-013): yes, if the authorization server is built from the registry
+// Answer in work/decisions/ (DEC-0013): yes, if the authorization server is built from the registry
 // instead of once. Each test is one finding, run on the real library in workerd.
 
 const library = readFileSync(

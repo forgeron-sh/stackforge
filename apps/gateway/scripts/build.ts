@@ -1,5 +1,5 @@
 // Builds the gateway into one ES module: `bun run --cwd apps/gateway build` writes `dist/worker.js`,
-// the file `forgeron platform install --gateway` uploads (docs/DECISIONS.md, D-028). The release and
+// the file `forgeron platform install --gateway` uploads (work/decisions/, DEC-0028). The release and
 // the commit it is built from are written in (D-123): the console shows them, and a tool the gateway
 // creates depends on the SDK of that release.
 import { execFileSync } from "node:child_process";
